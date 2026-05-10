@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaddleOCR AI - Coding Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.4.14/ace.js"></script>
+    <style>
+        /* Specific overrides for Coding UI keeping glassmorphism */
+        .code-container {
+            display: flex;
+            gap: 1.5rem;
+            height: calc(100vh - 200px);
+            margin-top: 1rem;
+        }
+        
+        .editor-pane, .output-pane {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .pane-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: rgba(15, 23, 42, 0.6);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pane-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #editor {
+            flex: 1;
+            width: 100%;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+        }
+
+        #editor-target {
+            flex: 1;
+            width: 100%;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+        }
+        
+        .nav-back {
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-back:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="background-glow"></div>
+
+    <div class="container">
+        <header style="margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <a href="/" class="nav-back">← Back to OCR Platform</a>
+                <div>
+                    <h1 style="font-size: 2rem; margin:0;">AI <span class="accent">Coding Sandbox</span></h1>
+                </div>
+                <div style="width: 150px;"></div> <!-- spacer -->
+            </div>
+        </header>
+
+        <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1rem;">
+            <div style="display: flex; gap: 1rem; align-items: stretch; justify-content: center;">
+                <textarea id="ai-prompt-input" placeholder="Describe the code you want to generate (e.g. 'Write a binary search function')..." style="flex: 1; max-width: 600px; padding: 1rem; border-radius: 12px; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border); color: var(--text-main); font-family: 'Inter', sans-serif; resize: none; height: 50px;"></textarea>
+                <button id="generate-code-btn" class="btn-primary" style="padding: 0 2rem; font-size: 1.1rem; box-shadow: 0 0 15px rgba(59,130,246,0.5);">🚀 Generate Code</button>
+            </div>
+            <div style="display: flex; justify-content: center;">
+                <button id="translate-btn" class="btn-secondary" style="padding: 0.75rem 2rem; font-size: 1.1rem;">✨ AI Translate Code</button>
+            </div>
+        </div>
+
+        <div class="code-container" style="margin-top: 0; height: calc(100vh - 250px);">
+            <!-- Left: Source Editor -->
+            <div class="editor-pane">
+                <div class="pane-header">
+                    <div style="display: flex; gap: 1rem; align-items: center; width: 100%; justify-content: space-between;">
+                        <span class="pane-title">Original Code</span>
+                        <select id="language-select" class="custom-select small">
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="editor"># Write your Python code here
+def greet(name):
+    print(f"Hello, {name}!")
+
+greet("Developer")</div>
+            </div>
+
+            <!-- Right: Target Editor -->
+            <div class="output-pane">
+                <div class="pane-header">
+                    <div style="display: flex; gap: 1rem; align-items: center; width: 100%; justify-content: space-between;">
+                        <span class="pane-title" style="color: var(--primary);">Translated Code</span>
+                        <select id="target-language-select" class="custom-select small">
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                            <option value="go">Go</option>
+                            <option value="ruby">Ruby</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="editor-target">// Translated code will appear here...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/code.js') }}"></script>
+</body>
+</html>
